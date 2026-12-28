@@ -28,6 +28,11 @@ public class ForgeChatCommandSender implements ChatCommandSender {
 	}
 
 	@Override
+	public void sendSystemMessage(ChatComponent component) {
+		this.parser.sendSystemMessage(this.commandSource, component);
+	}
+
+	@Override
 	public void sendMessage(ChatComponent component, ChatMessageType type, UUID uuid) {
 		this.parser.sendMessage(this.commandSource, component, type, uuid);
 	}

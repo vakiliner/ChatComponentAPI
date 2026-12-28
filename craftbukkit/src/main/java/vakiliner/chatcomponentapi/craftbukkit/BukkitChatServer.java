@@ -98,6 +98,16 @@ public class BukkitChatServer implements ChatServer, ChatPlayerList {
 	}
 
 	@Override
+	public void sendSystemMessage(ChatComponent component) {
+		this.parser.sendSystemMessage(this.server.getConsoleSender(), component);
+	}
+
+	@Override
+	public void sendSystemMessage(String message) {
+		this.parser.sendSystemMessage(this.server.getConsoleSender(), message);
+	}
+
+	@Override
 	public void sendMessage(ChatComponent component, ChatMessageType type, UUID uuid) {
 		this.parser.sendMessage(this.server.getConsoleSender(), component, type, uuid);
 	}

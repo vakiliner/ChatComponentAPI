@@ -44,6 +44,14 @@ public class BukkitParser extends BaseParser {
 		this.sendMessage(sender, component.toLegacyText(), type == ChatMessageType.SYSTEM, uuid);
 	}
 
+	public void sendSystemMessage(CommandSender sender, ChatComponent chatComponent) {
+		sender.sendMessage(chatComponent.toLegacyText());
+	}
+
+	public void sendSystemMessage(CommandSender sender, String message) {
+		sender.sendMessage(message);
+	}
+
 	private void sendMessage(CommandSender sender, String message, boolean system, UUID uuid) {
 		if (!system) {
 			sender.sendMessage(uuid, message);

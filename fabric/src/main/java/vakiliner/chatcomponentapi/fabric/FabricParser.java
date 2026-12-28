@@ -59,6 +59,10 @@ public class FabricParser extends BaseParser {
 		return true;
 	}
 
+	public void sendSystemMessage(CommandSource commandSource, ChatComponent chatComponent) {
+		commandSource.sendMessage(fabric(chatComponent, commandSource instanceof MinecraftServer), NIL_UUID);
+	}
+
 	public void sendMessage(CommandSource commandSource, ChatComponent chatComponent, ChatMessageType type, UUID uuid) {
 		if (uuid == null) uuid = NIL_UUID;
 		Component component = fabric(chatComponent, commandSource instanceof MinecraftServer);
