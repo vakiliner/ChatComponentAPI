@@ -48,6 +48,11 @@ public class ForgeChatPlayer extends ForgeChatOfflinePlayer implements ChatPlaye
 	}
 
 	@Override
+	public void sendSystemMessage(ChatComponent component) {
+		this.parser.sendSystemMessage(this.player, component);
+	}
+
+	@Override
 	public void sendMessage(ChatComponent component, ChatMessageType type, UUID uuid) {
 		this.parser.sendMessage(this.player, component, type, uuid);
 	}

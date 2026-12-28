@@ -28,6 +28,16 @@ public class BukkitChatCommandSender implements ChatCommandSender {
 	}
 
 	@Override
+	public void sendSystemMessage(ChatComponent component) {
+		this.parser.sendSystemMessage(this.sender, component);
+	}
+
+	@Override
+	public void sendSystemMessage(String message) {
+		this.parser.sendSystemMessage(this.sender, message);
+	}
+
+	@Override
 	public void sendMessage(ChatComponent component, ChatMessageType type, UUID uuid) {
 		this.parser.sendMessage(this.sender, component, type, uuid);
 	}

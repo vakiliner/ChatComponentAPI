@@ -34,6 +34,11 @@ public class FabricChatServer implements ChatServer {
 	}
 
 	@Override
+	public void sendSystemMessage(ChatComponent component) {
+		this.parser.sendSystemMessage(this.server, component);
+	}
+
+	@Override
 	public void sendMessage(ChatComponent component, ChatMessageType type, UUID uuid) {
 		this.parser.sendMessage(this.server, component, type, uuid);
 	}

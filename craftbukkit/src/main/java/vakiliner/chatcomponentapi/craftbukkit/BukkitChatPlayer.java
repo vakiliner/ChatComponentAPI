@@ -46,6 +46,16 @@ public class BukkitChatPlayer extends BukkitChatOfflinePlayer implements ChatPla
 	}
 
 	@Override
+	public void sendSystemMessage(ChatComponent component) {
+		this.parser.sendSystemMessage(this.getPlayer(), component);
+	}
+
+	@Override
+	public void sendSystemMessage(String message) {
+		this.parser.sendSystemMessage(this.getPlayer(), message);
+	}
+
+	@Override
 	public void sendMessage(ChatComponent component, ChatMessageType type, UUID uuid) {
 		this.parser.sendMessage(this.getPlayer(), component, type, uuid);
 	}

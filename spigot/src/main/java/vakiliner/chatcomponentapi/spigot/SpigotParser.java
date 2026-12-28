@@ -35,6 +35,11 @@ import vakiliner.chatcomponentapi.craftbukkit.BukkitParser;
 
 public class SpigotParser extends BukkitParser {
 	@Override
+	public void sendSystemMessage(CommandSender sender, ChatComponent chatComponent) {
+		sender.spigot().sendMessage(spigot(chatComponent));
+	}
+
+	@Override
 	public void sendMessage(CommandSender sender, ChatComponent chatComponent, vakiliner.chatcomponentapi.common.ChatMessageType chatMessageType, UUID uuid) {
 		this.sendMessage(sender, spigot(chatComponent, sender instanceof ConsoleCommandSender), spigot(chatMessageType), uuid);
 	}
