@@ -41,7 +41,7 @@ import vakiliner.chatcomponentapi.spigot.SpigotParser;
 public class PaperParser extends SpigotParser {
 	@Override
 	public void sendSystemMessage(CommandSender sender, ChatComponent chatComponent) {
-		sender.sendMessage(paper(chatComponent));
+		sender.sendMessage(paper(chatComponent, sender instanceof ConsoleCommandSender));
 	}
 
 	@Override

@@ -60,7 +60,7 @@ public class ForgeParser extends BaseParser {
 	}
 
 	public void sendSystemMessage(CommandSource commandSource, ChatComponent chatComponent) {
-		commandSource.sendMessage(forge(chatComponent), NIL_UUID);
+		commandSource.sendMessage(forge(chatComponent, commandSource instanceof MinecraftServer), NIL_UUID);
 	}
 
 	public void sendMessage(CommandSource commandSource, ChatComponent chatComponent, ChatMessageType type, UUID uuid) {
